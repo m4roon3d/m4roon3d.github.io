@@ -13,7 +13,7 @@ const htmlPath = path.join(root, 'index.html');
 const metadata = fs.readFileSync(path.join(root, 'project-metadata.js'), 'utf8');
 const context = { window: {} };
 vm.runInNewContext(metadata, context);
-const { details, visibility = { hidden: [] } } = context.window.PORTFOLIO_PROJECTS;
+const { details, profile = {}, visibility = { hidden: [] } } = context.window.PORTFOLIO_PROJECTS;
 const hidden = new Set(visibility.hidden || []);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -29,10 +29,15 @@ const tiles = Object.entries(details)
       (links.length ? `<p class="mini">${links.join(' · ')}</p>` : '') + `</article>`;
   }).join('\n');
 
+const contact = [['LinkedIn', profile.linkedin], ['Email', profile.email && 'mailto:' + profile.email], ['Résumé', profile.resume], ['GitHub', profile.github || 'https://github.com/m4roon3d']]
+  .filter(x => x[1])
+  .map(([label, url]) => url.startsWith('mailto:') ? `<a href="${esc(url)}">${esc(label)} →</a>` : `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`)
+  .join('');
 const version = crypto.createHash('sha256').update(metadata).digest('hex').slice(0, 10);
 const html = fs.readFileSync(htmlPath, 'utf8');
 const next = html
   .replace(/<!--prerender:start-->[\s\S]*?<!--prerender:end-->/, `<!--prerender:start-->\n${tiles}\n<!--prerender:end-->`)
+  .replace(/<!--contact:start-->[\s\S]*?<!--contact:end-->/, `<!--contact:start-->${contact}<!--contact:end-->`)
   .replace(/project-metadata\.js\?v=[^"]*/, `project-metadata.js?v=${version}`);
 
 if (process.argv.includes('--check')) {
