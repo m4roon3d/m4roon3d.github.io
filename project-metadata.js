@@ -1,4 +1,7 @@
 /* Reviewed project metadata. Keep project keys consistent across all four registries.
+   details.<name>: kind, private, repoId (GitHub repo id, used for "newest" sort),
+   links [{label,url}] for live demos/APKs, screenshot (path or URL, optional).
+   profile: contact and career info; empty fields are simply not shown.
    Edit visibility.hidden to hide projects from the published portfolio. */
 (()=>{
 const projects = {
@@ -11,7 +14,12 @@ const projects = {
         "Python",
         "FastAPI",
         "Swiss Ephemeris"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": true,
+      "kind": "Flutter app",
+      "repoId": 1444641180
     },
     "seedbed": {
       "description": "A data engineering practice environment generating reproducible, realistically messy datasets with duplicates, late records, schema drift and answer keys.",
@@ -24,7 +32,12 @@ const projects = {
         "Capacitor",
         "Docker",
         "Render"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": true,
+      "kind": "Web + mobile",
+      "repoId": 1444333453
     },
     "datakul": {
       "description": "A quest-based AI learning platform for data engineering and analytics, with interview preparation, coding exercises, a concept library and grounded AI tutoring.",
@@ -36,7 +49,12 @@ const projects = {
         "RAG",
         "Groq",
         "Gemini"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": false,
+      "kind": "Web app",
+      "repoId": 1435646692
     },
     "hodlr": {
       "description": "A cryptocurrency market companion for live prices, charts, watchlists, portfolio tracking and tax reporting across Android and the web.",
@@ -48,7 +66,12 @@ const projects = {
         "Java",
         "PWA",
         "GitHub Actions"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": true,
+      "kind": "PWA + Android",
+      "repoId": 1416555696
     },
     "nelabele": {
       "description": "A Bengaluru property intelligence platform providing indicative land, independent-house and apartment price ranges alongside government guidance values and confidence indicators.",
@@ -62,7 +85,17 @@ const projects = {
         "MapLibre",
         "OpenFreeMap",
         "GitHub Actions"
-      ]
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://m4roon3d.github.io/nelabele/"
+        }
+      ],
+      "screenshot": "",
+      "private": false,
+      "kind": "Flutter app",
+      "repoId": 1451456491
     },
     "shorelessdev": {
       "description": "A remote data careers platform for India-based professionals. Aggregates hiring feeds, filters roles, tracks applications and highlights trends in demand for technical skills.",
@@ -76,7 +109,12 @@ const projects = {
         "JavaScript",
         "GitHub Actions",
         "Render"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": false,
+      "kind": "Web app",
+      "repoId": 1452438191
     },
     "done-and-dusted": {
       "description": "An offline-first task planner with Google Keep import, speech dictation, recurring tasks, due-time reminders, weekly planning and a red/amber/green dashboard. Ships as an installable web app and Android app, with iOS preparation documented.",
@@ -89,7 +127,21 @@ const projects = {
         "PWA",
         "Android",
         "GitHub Actions"
-      ]
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://done-and-dusted.onrender.com/"
+        },
+        {
+          "label": "Android APK",
+          "url": "https://github.com/m4roon3d/done-and-dusted/releases/latest"
+        }
+      ],
+      "screenshot": "",
+      "private": false,
+      "kind": "PWA + Android",
+      "repoId": 1453415783
     },
     "tradeprint": {
       "description": "An offline-first trading journal for reviewing trades, importing Dhan and Zerodha tradebooks, measuring trading habits and generating optional BYOK AI reviews. Private Google Drive app-data sync is optional.",
@@ -102,7 +154,12 @@ const projects = {
         "OpenAI",
         "Gemini",
         "Node.js"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": true,
+      "kind": "PWA",
+      "repoId": 1436664423
     },
     "reachloop": {
       "description": "An Instagram workflow companion for photographers and product workspaces: create branded carousels, plan posts, prepare reels, inspect reach signals and learn from manually logged results.",
@@ -115,7 +172,12 @@ const projects = {
         "Gemini",
         "Claude Artifacts",
         "WebCodecs"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": false,
+      "kind": "PWA",
+      "repoId": 1461216192
     },
     "annotated": {
       "description": "Transforms YouTube tutorials into structured study guides with insights, action checklists, sourced links, transcript-grounded Q&A, flashcards, quizzes and export formats.",
@@ -128,7 +190,21 @@ const projects = {
         "Gemini",
         "GitHub Pages",
         "SM-2"
-      ]
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://m4roon3d.github.io/annotated/"
+        },
+        {
+          "label": "Extension zip",
+          "url": "https://m4roon3d.github.io/annotated/annotated-extension.zip"
+        }
+      ],
+      "screenshot": "",
+      "private": false,
+      "kind": "Chrome extension",
+      "repoId": 1465013811
     },
     "trove": {
       "description": "A native Android personal AI memory hub for capturing shared content, screenshots and voice notes, organising local collections, reviewing expenses and asking multiple AI models about saved memories.",
@@ -142,7 +218,12 @@ const projects = {
         "Gemini",
         "OpenAI",
         "Perplexity"
-      ]
+      ],
+      "links": [],
+      "screenshot": "",
+      "private": false,
+      "kind": "Android app",
+      "repoId": 1466424283
     },
     "repwise": {
       "description": "A local-first AI workout coach that logs sets, recommends progressive overload, builds multi-week training blocks and answers fitness questions using a user-provided Gemini key.",
@@ -154,7 +235,17 @@ const projects = {
         "PWA",
         "Vitest",
         "Local Storage"
-      ]
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://m4roon3d.github.io/repwise/"
+        }
+      ],
+      "screenshot": "",
+      "private": false,
+      "kind": "PWA",
+      "repoId": 1468444708
     },
     "skyband": {
       "description": "A location-aware world radio player that combines an interactive globe and maps with searchable live radio stations, resilient streaming playback and ambient listening features.",
@@ -168,7 +259,21 @@ const projects = {
         "hls.js",
         "GitHub Pages",
         "Node.js"
-      ]
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://m4roon3d.github.io/skyband/"
+        },
+        {
+          "label": "Android APK",
+          "url": "https://github.com/m4roon3d/skyband/releases"
+        }
+      ],
+      "screenshot": "",
+      "private": false,
+      "kind": "Web + Android",
+      "repoId": 1467600698
     }
   },
   "topology": {
@@ -1032,6 +1137,16 @@ const projects = {
   },
   "visibility": {
     "hidden": []
+  },
+  "profile": {
+    "name": "Ramanan Srinivasan Venkat",
+    "handle": "m4roon3d",
+    "title": "Data Engineer & Solution Architect",
+    "availability": "",
+    "linkedin": "https://www.linkedin.com/in/ramanan-srinivasan-9a3b6669/",
+    "email": "",
+    "github": "https://github.com/m4roon3d",
+    "resume": ""
   }
 };
 window.PORTFOLIO_PROJECTS = projects;
