@@ -56,7 +56,7 @@ const projects = {
         "Gemini"
       ],
       "links": [],
-      "screenshot": "",
+      "screenshot": "assets/screens/datakul.webp",
       "private": false,
       "kind": "Web app",
       "repoId": 1435646692,
@@ -122,7 +122,7 @@ const projects = {
         "CSS"
       ],
       "links": [],
-      "screenshot": "",
+      "screenshot": "assets/screens/shorelessdev.webp",
       "private": false,
       "kind": "Web app",
       "repoId": 1452438191,
@@ -151,7 +151,7 @@ const projects = {
           "url": "https://github.com/m4roon3d/done-and-dusted/releases/latest"
         }
       ],
-      "screenshot": "",
+      "screenshot": "assets/screens/done-and-dusted.webp",
       "private": false,
       "kind": "PWA + Android",
       "repoId": 1453415783,
@@ -191,7 +191,7 @@ const projects = {
         "WebCodecs"
       ],
       "links": [],
-      "screenshot": "",
+      "screenshot": "assets/screens/reachloop.webp",
       "private": false,
       "kind": "PWA",
       "repoId": 1461216192,
@@ -220,7 +220,7 @@ const projects = {
           "url": "https://m4roon3d.github.io/annotated/annotated-extension.zip"
         }
       ],
-      "screenshot": "",
+      "screenshot": "assets/screens/annotated.webp",
       "private": false,
       "kind": "Chrome extension",
       "repoId": 1465013811,
@@ -240,7 +240,12 @@ const projects = {
         "OpenAI",
         "Perplexity"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "Android APK",
+          "url": "https://github.com/m4roon3d/trove/releases"
+        }
+      ],
       "screenshot": "",
       "private": false,
       "kind": "Android app",
@@ -280,10 +285,12 @@ const projects = {
         "CSS",
         "D3",
         "Leaflet",
-        "Radio Browser API",
         "hls.js",
-        "GitHub Pages",
-        "Node.js"
+        "Radio Browser API",
+        "Flutter",
+        "Chrome Extension MV3",
+        "GitHub Actions",
+        "GitHub Pages"
       ],
       "links": [
         {
@@ -614,24 +621,34 @@ const projects = {
     "done-and-dusted": {
       "nodes": [
         [
-          "Web / Android interface",
-          "Tasks, Plan, Dashboard and Import"
+          "Input",
+          "Typing, dictation, Google Keep import",
+          0
         ],
         [
-          "Core task engine",
-          "Parsing, recurrence and prioritisation"
+          "Core logic",
+          "Date parsing, repeats, categories; unit-tested",
+          1
         ],
         [
-          "Dexie + IndexedDB",
-          "On-device tasks, backup and restore"
+          "IndexedDB (Dexie)",
+          "Tasks on the device; JSON backups",
+          2
         ],
         [
-          "Platform adapters",
-          "Speech, haptics and file handling"
+          "Reminders",
+          "Native notifications; web chime + .ics",
+          2
         ],
         [
-          "Reminder engine",
-          "Native local alerts / browser notifications"
+          "Web app (PWA)",
+          "Hosted on Render",
+          3
+        ],
+        [
+          "Android app",
+          "Capacitor 8, APK built in CI",
+          3
         ]
       ],
       "edges": [
@@ -644,16 +661,16 @@ const projects = {
           2
         ],
         [
-          0,
+          1,
           3
         ],
         [
-          1,
+          2,
           4
         ],
         [
-          4,
-          3
+          2,
+          5
         ]
       ]
     },
@@ -706,24 +723,29 @@ const projects = {
     "reachloop": {
       "nodes": [
         [
-          "Installable PWA",
-          "Create, grid, plan, reels and reach check"
+          "Single-file app",
+          "index.html, no build step",
+          0
         ],
         [
-          "IndexedDB + share target",
-          "Offline posts, settings and gallery imports"
+          "Phone (PWA)",
+          "IndexedDB, offline, share target",
+          1
         ],
         [
-          "Cloudflare Pages Function",
-          "Passcode-protected AI proxy"
+          "Inside Claude",
+          "Artifact runtime: sync, assets, AI",
+          1
         ],
         [
-          "Gemini / optional fallback",
-          "Captions, concepts and reach suggestions"
+          "Pages Function",
+          "Holds the Gemini key; passcode check",
+          2
         ],
         [
-          "Claude artifact runtime",
-          "Alternative synced artifact experience"
+          "Instagram",
+          "Share sheet; results logged by hand",
+          2
         ]
       ],
       "edges": [
@@ -736,11 +758,11 @@ const projects = {
           2
         ],
         [
-          2,
+          1,
           3
         ],
         [
-          0,
+          1,
           4
         ]
       ]
@@ -748,24 +770,34 @@ const projects = {
     "annotated": {
       "nodes": [
         [
-          "YouTube MV3 extension",
-          "Video metadata and best-effort captions"
+          "Chrome extension",
+          "\"Study in annotated\" under YouTube videos",
+          0
         ],
         [
-          "Study-guide web app",
-          "Understand, Act and Retain views"
+          "Web app",
+          "Library, queue, review; single page",
+          0
         ],
         [
-          "Gemini extraction + web check",
-          "Structured analysis and source-grounded updates"
+          "Extraction pass",
+          "Gemini JSON mode, fixed schema, no web",
+          1
+        ],
+        [
+          "Post-processing",
+          "Verify quotes, merge links, snap timestamps",
+          2
+        ],
+        [
+          "Web check pass",
+          "Grounded search; every claim gets a source",
+          2
         ],
         [
           "IndexedDB library",
-          "Saved guides, notes and review queue"
-        ],
-        [
-          "Export / review",
-          "Markdown, Anki, Obsidian and spaced repetition"
+          "Guides, notes, SM-2 cards, chats, audio",
+          3
         ]
       ],
       "edges": [
@@ -778,36 +810,49 @@ const projects = {
           2
         ],
         [
-          1,
+          2,
           3
         ],
         [
-          3,
+          2,
           4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
         ]
       ]
     },
     "trove": {
       "nodes": [
         [
-          "Android capture surfaces",
-          "Share sheet, floating key, quick tile and voice"
+          "Capture",
+          "Share sheet, floating key, Quick Settings tile",
+          0
         ],
         [
-          "ML Kit OCR",
-          "On-device screenshot and receipt text extraction"
+          "On-device processing",
+          "ML Kit OCR, speech recognition",
+          1
         ],
         [
-          "Room / SQLite",
-          "Memories, collections, expenses and suggestions"
+          "Room database",
+          "Memories, collections, expenses; v11",
+          2
         ],
         [
           "Mind Pilot",
-          "Ask / agent modes across BYOK providers"
+          "Ask Gemini, OpenAI, Perplexity side by side",
+          3
         ],
         [
-          "WorkManager digest",
-          "Scheduled suggestions from recent memories"
+          "WorkManager",
+          "Daily digest and suggestions",
+          3
         ]
       ],
       "edges": [
@@ -832,24 +877,80 @@ const projects = {
     "repwise": {
       "nodes": [
         [
-          "React / Vite PWA",
-          "Workout plans, logs, coach and exercise library"
+          "Guided setup",
+          "Profile, PAR-Q+ health check, injuries",
+          0
         ],
         [
-          "Local training state",
-          "Profile, workouts, logs and backups"
+          "Rules engine",
+          "Safety filters, progression, nutrition targets",
+          1
         ],
         [
-          "Progression engine",
-          "Offline double-progression suggestions"
+          "Gemini (own key)",
+          "Plans, coach chat, report reading",
+          1
         ],
         [
-          "Gemini AI coach",
-          "BYOK plans, Q&A and optional photo form checks"
+          "Validation layer",
+          "Parse, clamp and de-duplicate AI output",
+          2
         ],
         [
-          "Exercise animation UI",
-          "Parametric exercise demonstrations"
+          "On-device storage",
+          "Profiles, plans, logs, chats",
+          3
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "skyband": {
+      "nodes": [
+        [
+          "Radio Browser API",
+          "Open directory of live stations",
+          0
+        ],
+        [
+          "Station logic",
+          "Scope, search, failover, playability score",
+          1
+        ],
+        [
+          "Web app",
+          "Single index.html, map + player",
+          2
+        ],
+        [
+          "Android app",
+          "Flutter, background play, widget",
+          2
+        ],
+        [
+          "Browser extension",
+          "MV3 toolbar mini player",
+          2
         ]
       ],
       "edges": [
@@ -862,54 +963,12 @@ const projects = {
           2
         ],
         [
-          0,
+          1,
           3
         ],
         [
-          0,
+          1,
           4
-        ]
-      ]
-    },
-    "skyband": {
-      "nodes": [
-        [
-          "Single-page radio UI",
-          "Floating search dock and player"
-        ],
-        [
-          "Interactive maps",
-          "D3 globe, Leaflet street/satellite and day/night"
-        ],
-        [
-          "Radio Browser API",
-          "Nearby and worldwide station discovery"
-        ],
-        [
-          "Stream playback",
-          "Native HLS / hls.js with stall recovery"
-        ],
-        [
-          "Static GitHub Pages",
-          "Test-gated deployment with no backend"
-        ]
-      ],
-      "edges": [
-        [
-          0,
-          1
-        ],
-        [
-          0,
-          2
-        ],
-        [
-          0,
-          3
-        ],
-        [
-          4,
-          0
         ]
       ]
     }
@@ -1053,20 +1112,28 @@ const projects = {
     ],
     "done-and-dusted": [
       [
-        "Vite + JavaScript UI",
-        "Tasks · Plan · Dashboard · Import"
+        "Input",
+        "Typing, dictation, Google Keep import"
       ],
       [
-        "Core + Dexie storage",
-        "Date parsing · recurrence · offline data"
+        "Core logic",
+        "Date parsing, repeats, categories; unit-tested"
       ],
       [
-        "Capacitor platform layer",
-        "Android native shell · speech · haptics"
+        "IndexedDB (Dexie)",
+        "Tasks on the device; JSON backups"
       ],
       [
-        "Notification adapters",
-        "Native scheduled reminders · web alerts"
+        "Reminders",
+        "Native notifications; web chime + .ics"
+      ],
+      [
+        "Web app (PWA)",
+        "Hosted on Render"
+      ],
+      [
+        "Android app",
+        "Capacitor 8, APK built in CI"
       ]
     ],
     "tradeprint": [
@@ -1089,92 +1156,116 @@ const projects = {
     ],
     "reachloop": [
       [
-        "PWA / Claude artifact",
-        "Two runtimes for planning and creating posts"
+        "Single-file app",
+        "index.html, no build step"
       ],
       [
-        "Local workspace store",
-        "Per-account posts, brand settings and results"
+        "Phone (PWA)",
+        "IndexedDB, offline, share target"
       ],
       [
-        "Cloudflare AI function",
-        "Server-side Gemini key and passcode gate"
+        "Inside Claude",
+        "Artifact runtime: sync, assets, AI"
       ],
       [
-        "Export + Instagram share",
-        "Slides, MP4 reels and native share sheet"
+        "Pages Function",
+        "Holds the Gemini key; passcode check"
+      ],
+      [
+        "Instagram",
+        "Share sheet; results logged by hand"
       ]
     ],
     "annotated": [
       [
-        "YouTube capture",
-        "Extension transfers metadata and transcript"
+        "Chrome extension",
+        "\"Study in annotated\" under YouTube videos"
       ],
       [
-        "Analysis pipeline",
-        "Gemini extraction, link checks and timestamps"
+        "Web app",
+        "Library, queue, review; single page"
       ],
       [
-        "Study library",
-        "IndexedDB guides, notes and search"
+        "Extraction pass",
+        "Gemini JSON mode, fixed schema, no web"
       ],
       [
-        "Retention workflow",
-        "SM-2 flashcards, quiz and exports"
+        "Post-processing",
+        "Verify quotes, merge links, snap timestamps"
+      ],
+      [
+        "Web check pass",
+        "Grounded search; every claim gets a source"
+      ],
+      [
+        "IndexedDB library",
+        "Guides, notes, SM-2 cards, chats, audio"
       ]
     ],
     "trove": [
       [
-        "Kotlin + Compose",
-        "Native Android capture and memory screens"
+        "Capture",
+        "Share sheet, floating key, Quick Settings tile"
       ],
       [
-        "ML Kit + SpeechRecognizer",
-        "Local OCR and voice transcription"
+        "On-device processing",
+        "ML Kit OCR, speech recognition"
       ],
       [
-        "Room persistence",
-        "On-device memory, receipts and collections"
+        "Room database",
+        "Memories, collections, expenses; v11"
       ],
       [
-        "Mind Pilot + WorkManager",
-        "Optional multi-model reasoning and daily digest"
+        "Mind Pilot",
+        "Ask Gemini, OpenAI, Perplexity side by side"
+      ],
+      [
+        "WorkManager",
+        "Daily digest and suggestions"
       ]
     ],
     "repwise": [
       [
-        "React + Vite PWA",
-        "Personal coach, workout log and exercise library"
+        "Guided setup",
+        "Profile, PAR-Q+ health check, injuries"
       ],
       [
-        "Local progression logic",
-        "Offline rep targets and load suggestions"
+        "Rules engine",
+        "Safety filters, progression, nutrition targets"
       ],
       [
-        "Gemini BYOK integration",
-        "Coach chat, plan generation and photo form help"
+        "Gemini (own key)",
+        "Plans, coach chat, report reading"
       ],
       [
-        "Exercise animations",
-        "20 animation patterns across 68 exercises"
+        "Validation layer",
+        "Parse, clamp and de-duplicate AI output"
+      ],
+      [
+        "On-device storage",
+        "Profiles, plans, logs, chats"
       ]
     ],
     "skyband": [
       [
-        "Static HTML / JavaScript app",
-        "Search, map modes, playback and explore"
+        "Radio Browser API",
+        "Open directory of live stations"
       ],
       [
-        "D3 + Leaflet map layer",
-        "Globe, flat, street and satellite views"
+        "Station logic",
+        "Scope, search, failover, playability score"
       ],
       [
-        "Radio Browser + stream player",
-        "Station search, HLS playback and failover"
+        "Web app",
+        "Single index.html, map + player"
       ],
       [
-        "GitHub Actions + Pages",
-        "Automated tests before static deployment"
+        "Android app",
+        "Flutter, background play, widget"
+      ],
+      [
+        "Browser extension",
+        "MV3 toolbar mini player"
       ]
     ]
   },
@@ -1375,9 +1466,59 @@ const projects = {
       "tradeoff": "Local-first storage improves privacy but requires users to manage their own backups."
     },
     "done-and-dusted": {
-      "problem": "Make daily and weekly task planning reliable on a phone, including offline use, repeat schedules and timely reminders, without requiring an account.",
-      "decision": "Share framework-free JavaScript modules between a Vite PWA and a Capacitor Android app; keep task data in IndexedDB via Dexie, separate pure task logic from platform adapters, and use native local notifications for closed-app reminders.",
-      "tradeoff": "Local-only data avoids a backend and account system but does not sync across devices; users transfer JSON backups. Browser reminders are more limited when the web app is closed, and exact Android alarms may require additional permission."
+      "problem": "Tasks lived in Google Keep notes, which have no due times, reminders or a sense of what is late.",
+      "decision": "One framework-free JavaScript codebase that ships as an installable web app and an Android app, with all data on the device.",
+      "tradeoff": "No server or account keeps it private and free to run, but there is no automatic sync between devices.",
+      "numbers": [
+        [
+          "1",
+          "codebase for web and Android (iOS prepared)"
+        ],
+        [
+          "0",
+          "servers or accounts"
+        ],
+        [
+          "27",
+          "unit tests on the core logic"
+        ],
+        [
+          "7",
+          "themes"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Plain JavaScript with Vite",
+          "choice": "No UI framework: plain modules bundled by Vite, with the logic (date parsing, repeats, categories) kept in a DOM-free core module that is unit-tested.",
+          "alternatives": "React or a similar framework, which adds weight for a small app."
+        },
+        {
+          "title": "Capacitor for native apps",
+          "choice": "Capacitor wraps the same web app in a native shell for phone features such as local notifications with action buttons, haptics and speech recognition. GitHub Actions builds the APK.",
+          "alternatives": "A separate native app, which doubles the code."
+        },
+        {
+          "title": "Dictation without AI",
+          "choice": "Speech is turned into text by the phone's or browser's recogniser, then a rule-based parser splits it into tasks with dates, categories and priority. No API key or AI service is involved.",
+          "alternatives": "An LLM call per dictation, which adds cost, latency and a key."
+        },
+        {
+          "title": "Reminders that fit each platform",
+          "choice": "On phones, scheduled local notifications fire when the app is closed and carry Done and +1 hour buttons. On the web, the app chimes while open and can export a calendar file for alerts when it is closed.",
+          "alternatives": "Push notifications, which need a server."
+        }
+      ],
+      "tradeoffs": [
+        "Web reminders can't fire when the browser is closed, so the app offers calendar export instead.",
+        "Backups are manual JSON files.",
+        "The rule-based parser handles common phrasing but not every way people speak."
+      ],
+      "atScale": [
+        "Add optional end-to-end encrypted sync.",
+        "Publish to the Play Store and App Store with signed builds.",
+        "Add usage analytics, with consent, to see which features people use."
+      ]
     },
     "tradeprint": {
       "problem": "Help a trader discover which setups and habits improve or damage performance, without requiring a hosted trading account.",
@@ -1385,29 +1526,279 @@ const projects = {
       "tradeoff": "Single-user local storage protects autonomy but requires backup or optional OAuth sync. Broker imports are not yet validated against real exports, and estimated charges differ from actual broker charges."
     },
     "reachloop": {
-      "problem": "Help photographers and small brands post consistently and learn from results without requiring a full marketing platform.",
-      "decision": "Ship a single-file offline-capable PWA with separate workspaces, plus a Cloudflare Pages Function that keeps the Gemini API key server-side; retain a Claude-artifact runtime for its native AI and storage features.",
-      "tradeoff": "AI availability depends on configured secrets and providers. Insights are entered manually, and automated Instagram Graph API retrieval and publishing remain roadmap items."
+      "problem": "A photographer reviving an Instagram account needs to post consistently and learn what works, without becoming a full-time marketer or paying for social media tools.",
+      "decision": "One self-contained HTML file that runs both as an installable phone app and inside Claude, with AI features routed through a small serverless function.",
+      "tradeoff": "Results are logged by hand from Instagram Insights instead of an API integration, which keeps the app simple and avoids Meta app review.",
+      "numbers": [
+        [
+          "1",
+          "HTML file for the whole app"
+        ],
+        [
+          "2",
+          "runtimes: phone PWA and Claude"
+        ],
+        [
+          "1080×1920",
+          "MP4 reels built in the browser"
+        ],
+        [
+          "20",
+          "photos per post"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "One file, two runtimes",
+          "choice": "The same index.html detects where it runs. As a PWA it stores data in IndexedDB and works offline; inside Claude it uses the artifact runtime for sync between devices, photo storage and AI.",
+          "alternatives": "Separate mobile and desktop apps."
+        },
+        {
+          "title": "Secrets stay server-side",
+          "choice": "In the phone app, AI requests go to a Cloudflare Pages Function that holds the Gemini key. The app sends a passcode the owner chooses, and AI features stay hidden until one is entered.",
+          "alternatives": "Putting an API key in the browser."
+        },
+        {
+          "title": "Media processing in the browser",
+          "choice": "Camera data and GPS are read from the files, crops and borders are applied locally, and reels are rendered to MP4 in the browser.",
+          "alternatives": "Server-side image and video processing."
+        },
+        {
+          "title": "A feedback loop from real results",
+          "choice": "After posting, the owner logs Insights numbers. Rates per reach feed back into captions, reach checks and the weekly plan.",
+          "alternatives": "Generic best-practice tips with no feedback from the account itself."
+        }
+      ],
+      "tradeoffs": [
+        "Manual result logging takes discipline.",
+        "A single file is easy to deploy but harder to maintain as features grow.",
+        "Phone and Claude data stay separate unless moved with a backup file."
+      ],
+      "atScale": [
+        "Use the Instagram Graph API for results once there are enough users to justify app review.",
+        "Split the single file into modules with a build step and tests.",
+        "Add per-user authentication in place of a shared passcode."
+      ]
     },
     "annotated": {
-      "problem": "Turn passive tutorial watching into usable knowledge, practical actions and long-term retention.",
-      "decision": "Use a static single-page app and MV3 extension, split extraction from web verification, and ground quotes and timestamps in available transcripts before saving guides for spaced-repetition review.",
-      "tradeoff": "YouTube caption extraction is best-effort and can fail. AI analysis requires a user-supplied Gemini key; transcript-only basic extraction is available without one."
+      "problem": "Technical videos are a poor study format: the useful ideas, commands and links are buried in an hour of footage and forgotten a week later.",
+      "decision": "Turn each video into a structured study guide with a two-pass AI pipeline, verify what the model says against the transcript, and keep everything in a local library with spaced repetition.",
+      "tradeoff": "Running entirely in the browser with the user's own Gemini key means no backend or hosting cost, but each person has to bring a key.",
+      "numbers": [
+        [
+          "2",
+          "AI passes: extraction, then grounded web check"
+        ],
+        [
+          "±90 s",
+          "window for snapping timestamps to the transcript"
+        ],
+        [
+          "SM-2",
+          "spaced-repetition schedule for flashcards"
+        ],
+        [
+          "0",
+          "servers: static page + MV3 extension"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Separate extraction from web research",
+          "choice": "The first pass uses JSON mode with a fixed schema and no web access. A second pass uses Google Search grounding and a simple line format, so every caveat, reading or next step carries its sources, and anything unsourced is labelled \"No source found\".",
+          "alternatives": "One prompt that extracts and researches at once, which mixes video facts with web facts and loses source attribution."
+        },
+        {
+          "title": "Verify the model against the source",
+          "choice": "Quotes are kept only if they appear word for word in the transcript, timestamps snap to the best-matching transcript line, and links are merged from the description, transcript and AI output, de-duplicated and restricted to http/https.",
+          "alternatives": "Trusting model output as-is."
+        },
+        {
+          "title": "Normalise everything through one validator",
+          "choice": "normalizeVideo() validates and coerces every record and also reads the v1 schema, so older saved guides keep working after the schema changed.",
+          "alternatives": "Version-specific rendering code."
+        },
+        {
+          "title": "Local-first storage",
+          "choice": "Guides, notes, flashcard schedules, chats and recorded audio recaps live in IndexedDB; localStorage holds only settings. The extension hands videos to the web app or a batch queue.",
+          "alternatives": "A hosted database with accounts, which adds cost and privacy obligations."
+        }
+      ],
+      "tradeoffs": [
+        "Scanned PDFs without a text layer go to Gemini directly, so their quotes can't be verified; the record says so.",
+        "Data lives in one browser unless exported.",
+        "Quality depends on Gemini model availability on the user's key; the app reads the model list from the API rather than hard-coding it."
+      ],
+      "atScale": [
+        "Move the AI calls behind a gateway with caching and usage limits, so learners don't need their own key.",
+        "Add accounts with optional sync, keeping local-first as the default.",
+        "Track extraction quality per model with a small evaluation set of videos."
+      ]
     },
     "trove": {
-      "problem": "Capture fragmented personal information across Android apps and turn it into searchable memories and useful follow-up suggestions.",
-      "decision": "Build Android-native capture entry points and local OCR around a Room database, keeping memories on-device while allowing user-supplied keys for optional Gemini, OpenAI and Perplexity reasoning.",
-      "tradeoff": "System overlays and screen capture require explicit Android permissions. External AI calls are optional but send selected context to providers; the repository documents local storage rather than cross-device synchronization."
+      "problem": "Useful things on a phone (screenshots, links, receipts, voice notes) end up scattered across apps and are hard to find or act on later.",
+      "decision": "Capture everything into one on-device database, extract text locally first, and call cloud AI models only when asked, with the user's own keys.",
+      "tradeoff": "Local-first storage protects privacy and avoids a backend, but there is no cross-device sync.",
+      "numbers": [
+        [
+          "11",
+          "database schema versions, with migrations"
+        ],
+        [
+          "3",
+          "AI models queried side by side"
+        ],
+        [
+          "62",
+          "test files"
+        ],
+        [
+          "0",
+          "cloud storage: memories stay on the device"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Native Android, not a web wrapper",
+          "choice": "Kotlin and Jetpack Compose give access to the share sheet, a floating capture key, a Quick Settings tile, screen capture and background work, which a web app can't reach.",
+          "alternatives": "A PWA or cross-platform wrapper with weaker system integration."
+        },
+        {
+          "title": "Process on the device first",
+          "choice": "ML Kit reads text from screenshots and receipts locally before any optional cloud call, so raw images never need to leave the phone.",
+          "alternatives": "Sending every image to a cloud vision model."
+        },
+        {
+          "title": "Bring-your-own-key, multiple models",
+          "choice": "API keys for Gemini, OpenAI and Perplexity are kept in EncryptedSharedPreferences. Ask mode sends the same question, grounded in saved memories, to all three and shows the answers side by side.",
+          "alternatives": "One vendor, or a hosted proxy holding a shared key."
+        },
+        {
+          "title": "Schema changes tested on an emulator",
+          "choice": "Room migrations carry the database across 11 versions. A CI workflow installs an older build, saves a card, upgrades to the new build and checks the card survived and the app didn't crash.",
+          "alternatives": "Destructive migrations that wipe user data on upgrade."
+        }
+      ],
+      "tradeoffs": [
+        "Screen capture and overlay permissions need careful, user-triggered flows to meet Google Play policies.",
+        "Answers depend on which keys the user adds.",
+        "Backups are manual because there is no server."
+      ],
+      "atScale": [
+        "Add optional end-to-end encrypted sync for people with more than one device.",
+        "Move semantic search on-device with a small embedding model.",
+        "Replace debug APK releases with signed, staged Play Store releases."
+      ]
     },
     "repwise": {
-      "problem": "Make personalised training plans and progression tracking accessible without an account or hosted fitness backend.",
-      "decision": "Use a React/Vite installable PWA with offline progression logic, on-device training history and opt-in Gemini coaching through the user's own API key.",
-      "tradeoff": "AI coaching and photo analysis require a configured external API and transmit selected inputs to Gemini. Local-first data requires user-managed backups rather than automatic cross-device synchronization."
+      "problem": "Generic workout apps ignore health conditions, injuries and blood results, and AI-generated plans can suggest things that aren't safe for a particular person.",
+      "decision": "A local-first app where deterministic rules set the safety limits and AI fills in the detail, with every AI answer validated and clamped before it is used.",
+      "tradeoff": "Bring-your-own-key AI keeps it free and private, but the AI features need a Gemini key; the rules, logging and progression all work offline.",
+      "numbers": [
+        [
+          "99",
+          "exercises with start and finish photos"
+        ],
+        [
+          "330+",
+          "automated tests"
+        ],
+        [
+          "13",
+          "blood markers checked against typical ranges"
+        ],
+        [
+          "0",
+          "servers: data stays on the device"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Rules set the limits, AI fills in",
+          "choice": "Health conditions, injuries, pregnancy stages and blood results cap effort and remove unsuitable exercises in code. Gemini plans are clamped to the same limits, and a \"Why this plan\" view explains what changed and why.",
+          "alternatives": "Letting the AI decide everything, which is impossible to guarantee safe."
+        },
+        {
+          "title": "Validate every AI response",
+          "choice": "Model output goes through JSON schemas and a validation layer that parses, clamps and de-duplicates it, for example limiting food estimates to sensible ranges.",
+          "alternatives": "Rendering model output directly."
+        },
+        {
+          "title": "Progression that works offline",
+          "choice": "Double progression is pure logic: hit the top of the rep range on every set and the next weight is suggested; fall short and it suggests backing off.",
+          "alternatives": "Asking the AI after every session."
+        },
+        {
+          "title": "Transparent usage",
+          "choice": "A diagnostics screen records every Gemini call (tokens, response time, errors, estimated cost) without storing prompts, replies or the key.",
+          "alternatives": "No visibility into AI usage or cost."
+        }
+      ],
+      "tradeoffs": [
+        "Browser storage can be evicted, so the app asks the browser to keep it and offers backups.",
+        "Blood-report reading is a guide, not a diagnosis, and the app says so.",
+        "Two people can share one phone, but not one profile across devices."
+      ],
+      "atScale": [
+        "Move storage to IndexedDB with encrypted cloud backup.",
+        "Have the safety rules reviewed by qualified professionals.",
+        "Run AI calls through a gateway with per-user limits so users don't need their own key."
+      ]
     },
     "skyband": {
-      "problem": "Make radio discovery feel geographic and exploratory while keeping live playback dependable.",
-      "decision": "Use a single static HTML app with D3 and Leaflet map views, the public Radio Browser directory, browser-native audio and HLS fallback, plus a stream stall guard.",
-      "tradeoff": "No backend or API keys simplifies deployment, but station availability and stream quality depend on external providers. Location-aware discovery requires browser permission and HTTPS."
+      "problem": "Exploring live radio around the world is fun, but directories are full of dead or flaky streams, and most players look like spreadsheets.",
+      "decision": "A map-first player over an open station directory that tests and skips bad streams automatically, delivered as a single static page with Android and browser-extension companions.",
+      "tradeoff": "No backend and no API keys keep it free to run, but it depends on a community directory whose data quality varies.",
+      "numbers": [
+        [
+          "276",
+          "automated tests that gate every deploy"
+        ],
+        [
+          "3",
+          "surfaces: web, Android, browser extension"
+        ],
+        [
+          "7 s",
+          "stall guard before skipping a dead stream"
+        ],
+        [
+          "0",
+          "servers or API keys"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Resilient playback",
+          "choice": "Native HLS on Safari and hls.js elsewhere, a 7-second stall guard that skips dead streams, and a playability score for each station.",
+          "alternatives": "Playing whatever the directory returns and letting it fail."
+        },
+        {
+          "title": "Single static file for the web app",
+          "choice": "The whole web app is one index.html with no build step. Mapping uses D3 with Natural Earth data for the globe and Leaflet with keyless tiles for street and satellite views.",
+          "alternatives": "A framework build with a backend proxy."
+        },
+        {
+          "title": "Tests run against the real page",
+          "choice": "Node's test runner loads the actual index.html into jsdom, with audio, maps and the network stubbed. A failing test blocks the GitHub Pages deploy.",
+          "alternatives": "Manual testing."
+        },
+        {
+          "title": "Separate apps that share the idea, not the code",
+          "choice": "The Android app (Flutter) adds background playback, lock-screen controls and a home-screen widget; the browser extension keeps playing after its popup closes. Each lives in its own folder and doesn't affect the web deploy.",
+          "alternatives": "Wrapping the web page as the only app."
+        }
+      ],
+      "tradeoffs": [
+        "The wake-up alarm only rings while a tab is open, because browsers can't wake a sleeping phone.",
+        "\"Now playing\" track names exist only where stations publish an open feed.",
+        "Three surfaces mean features can drift apart."
+      ],
+      "atScale": [
+        "Cache and pre-score stations in a scheduled job, so dead streams are filtered before anyone tries them.",
+        "Share core logic across surfaces as a package.",
+        "Add privacy-friendly analytics to find which stations and features people use."
+      ]
     }
   },
   "visibility": {
