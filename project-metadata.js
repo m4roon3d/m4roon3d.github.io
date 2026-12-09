@@ -1143,7 +1143,7 @@ const projects = {
     "handle": "m4roon3d",
     "title": "Data Engineer & Solution Architect",
     "availability": "",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/ramanan-srinivasan-9a3b6669/",
     "email": "",
     "github": "https://github.com/m4roon3d",
     "resume": ""
