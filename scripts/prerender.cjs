@@ -19,7 +19,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 const tiles = Object.entries(details)
   .filter(([name]) => !hidden.has(name))
-  .sort((a, b) => (b[1].repoId || 0) - (a[1].repoId || 0))
+  .sort((a, b) => (a[1].rank || 99) - (b[1].rank || 99))
   .map(([name, d]) => {
     const links = (d.links || []).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`);
     if (!d.private) links.push(`<a href="https://github.com/m4roon3d/${esc(name)}">GitHub repo</a>`);
