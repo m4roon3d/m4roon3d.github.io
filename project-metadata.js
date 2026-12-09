@@ -88,9 +88,10 @@ const projects = {
         "Python",
         "Neon PostgreSQL",
         "PostGIS",
+        "pdfplumber",
+        "Neon Data API",
         "Flutter",
         "Dart",
-        "Neon Data API",
         "MapLibre",
         "OpenFreeMap",
         "GitHub Actions"
@@ -109,17 +110,16 @@ const projects = {
       "track": "data"
     },
     "shorelessdev": {
-      "description": "A remote data careers platform for India-based professionals. Aggregates hiring feeds, filters roles, tracks applications and highlights trends in demand for technical skills.",
+      "description": "A remote data careers feed for India-based professionals. A scheduled pipeline pulls roles from 240+ company hiring systems and job feeds, classifies who can apply and the skills asked for, and publishes a static site with stack-demand trends.",
       "stack": [
         "Python",
         "Requests",
         "GitHub Actions",
-        "Flask",
-        "Gunicorn",
-        "HTML",
-        "CSS",
+        "Render",
+        "JSON",
         "JavaScript",
-        "Render"
+        "HTML",
+        "CSS"
       ],
       "links": [],
       "screenshot": "",
@@ -307,24 +307,34 @@ const projects = {
     "datakul": {
       "nodes": [
         [
-          "Browser learning app",
-          "Quests, library and retrieval"
+          "Learner app (PWA)",
+          "Quests, library, practice, exam prep",
+          0
         ],
         [
-          "Cloudflare Worker",
-          "Secrets, prompt gateway, fallback"
+          "In-browser retrieval",
+          "Keyword + embedding match on 274 cards",
+          1
+        ],
+        [
+          "Cloudflare Worker gateway",
+          "Grounded prompt, keys, provider fallback",
+          2
         ],
         [
           "LLM providers",
-          "AI tutoring responses"
+          "Groq → Workers AI → Gemini → …",
+          3
         ],
         [
-          "Workers AI embeddings",
-          "Optional semantic matching"
+          "D1 database",
+          "Answer cache, misses, accounts, usage",
+          3
         ],
         [
-          "Cloudflare D1",
-          "Shared library and review data"
+          "Nightly job",
+          "Cluster misses, draft + grade new cards",
+          4
         ]
       ],
       "edges": [
@@ -337,12 +347,16 @@ const projects = {
           2
         ],
         [
-          0,
+          2,
           3
         ],
         [
-          1,
+          2,
           4
+        ],
+        [
+          4,
+          5
         ]
       ]
     },
@@ -391,24 +405,39 @@ const projects = {
     "nelabele": {
       "nodes": [
         [
-          "Flutter + MapLibre",
-          "Web/Android and maps"
+          "Public sources",
+          "Gazette PDFs, OSM, census, market reports",
+          0
         ],
         [
-          "Neon Data API",
-          "Read-only views and lookups"
+          "Parse & clean",
+          "PDF tables → standard CSV, units, names",
+          1
+        ],
+        [
+          "Geo build",
+          "OSM places + census villages → points",
+          1
         ],
         [
           "Postgres + PostGIS",
-          "Rates and geospatial data"
+          "Area tree + every rate, in ₹/sq ft",
+          2
         ],
         [
-          "Python ingestion",
-          "Guidance extracts and loads"
+          "Rate engine",
+          "Materialised views: P25–P75, confidence",
+          3
         ],
         [
-          "GitHub Actions",
-          "Scheduled ingestion"
+          "Read-only Data API",
+          "Public views + RPC; tables behind RLS",
+          3
+        ],
+        [
+          "Flutter app",
+          "Map, search, market vs guidance",
+          4
         ]
       ],
       "edges": [
@@ -417,16 +446,28 @@ const projects = {
           1
         ],
         [
-          1,
+          0,
           2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
         ],
         [
           3,
-          2
+          4
         ],
         [
           4,
-          3
+          5
+        ],
+        [
+          5,
+          6
         ]
       ]
     },
@@ -475,42 +516,56 @@ const projects = {
     "shorelessdev": {
       "nodes": [
         [
-          "Browser interface",
-          "Browse, Today and Pipeline"
+          "ATS adapters",
+          "Greenhouse, Lever, Ashby, Workday …",
+          0
         ],
         [
-          "Flask application",
-          "Job filtering and aggregation"
+          "Job feeds",
+          "HN Who's Hiring, Remotive, RemoteOK …",
+          0
         ],
         [
-          "Hiring APIs / feeds",
-          "Source listings"
+          "Normalise & classify",
+          "Role, level, stack, who can apply",
+          1
         ],
         [
-          "Browser storage",
-          "Saved roles and pipeline"
+          "De-duplicate & merge",
+          "Same company + title; 36 h carry-over",
+          2
         ],
         [
-          "Render hosting",
-          "Web app deployment"
+          "jobs.json snapshot",
+          "Committed by GitHub Actions every 6 h",
+          3
+        ],
+        [
+          "Static site on Render",
+          "Today, Browse, Pipeline, Pulse",
+          4
         ]
       ],
       "edges": [
         [
           0,
-          1
+          2
+        ],
+        [
+          1,
+          2
         ],
         [
           2,
-          1
-        ],
-        [
-          0,
           3
         ],
         [
+          3,
+          4
+        ],
+        [
           4,
-          1
+          5
         ]
       ]
     },
@@ -898,20 +953,28 @@ const projects = {
     ],
     "datakul": [
       [
-        "Browser learning app",
-        "Quests · Library · AI tutor"
+        "Learner app (PWA)",
+        "Quests, library, practice, exam prep"
       ],
       [
-        "Retrieval layer",
-        "Keyword / semantic matching"
+        "In-browser retrieval",
+        "Keyword + embedding match on 274 cards"
       ],
       [
-        "Cloudflare Worker",
-        "Prompt gateway + API secrets"
+        "Cloudflare Worker gateway",
+        "Grounded prompt, keys, provider fallback"
       ],
       [
-        "LLM providers + D1",
-        "AI answers · shared library"
+        "LLM providers",
+        "Groq → Workers AI → Gemini → …"
+      ],
+      [
+        "D1 database",
+        "Answer cache, misses, accounts, usage"
+      ],
+      [
+        "Nightly job",
+        "Cluster misses, draft + grade new cards"
       ]
     ],
     "hodlr": [
@@ -934,38 +997,58 @@ const projects = {
     ],
     "nelabele": [
       [
-        "Flutter app",
-        "Android + web · MapLibre"
+        "Public sources",
+        "Gazette PDFs, OSM, census, market reports"
       ],
       [
-        "Neon Data API",
-        "Read-only endpoints"
+        "Parse & clean",
+        "PDF tables → standard CSV, units, names"
+      ],
+      [
+        "Geo build",
+        "OSM places + census villages → points"
       ],
       [
         "Postgres + PostGIS",
-        "Rates · guidance · geospatial"
+        "Area tree + every rate, in ₹/sq ft"
       ],
       [
-        "Python ingestion",
-        "Guidance extracts via GitHub Actions"
+        "Rate engine",
+        "Materialised views: P25–P75, confidence"
+      ],
+      [
+        "Read-only Data API",
+        "Public views + RPC; tables behind RLS"
+      ],
+      [
+        "Flutter app",
+        "Map, search, market vs guidance"
       ]
     ],
     "shorelessdev": [
       [
-        "Browser interface",
-        "Today · Browse · Pipeline"
+        "ATS adapters",
+        "Greenhouse, Lever, Ashby, Workday …"
       ],
       [
-        "Flask application",
-        "Filtering and job aggregation"
+        "Job feeds",
+        "HN Who's Hiring, Remotive, RemoteOK …"
       ],
       [
-        "Hiring APIs + remote feeds",
-        "Greenhouse · Lever · Ashby + more"
+        "Normalise & classify",
+        "Role, level, stack, who can apply"
       ],
       [
-        "Browser storage",
-        "Saved roles · applications"
+        "De-duplicate & merge",
+        "Same company + title; 36 h carry-over"
+      ],
+      [
+        "jobs.json snapshot",
+        "Committed by GitHub Actions every 6 h"
+      ],
+      [
+        "Static site on Render",
+        "Today, Browse, Pipeline, Pulse"
       ]
     ],
     "done-and-dusted": [
@@ -1097,9 +1180,64 @@ const projects = {
   },
   "caseStudies": {
     "datakul": {
-      "problem": "Make data engineering and analytics learning approachable, with practice and grounded AI help.",
-      "decision": "Use a browser-first learning experience with a Cloudflare Worker gateway, reviewed library retrieval and provider fallback.",
-      "tradeoff": "Free-tier AI availability varies, so the learning library and quests also work without an AI gateway."
+      "problem": "Learners preparing for data roles need answers they can trust, but a free product can't afford hallucinating chatbots or paid LLM APIs.",
+      "decision": "Ground every AI answer in a reviewed concept library, route it through a gateway that rotates free-tier providers, and grow the library from the questions it can't answer.",
+      "tradeoff": "Free tiers keep the running cost at ₹0, at the price of variable latency and daily quotas, which the cache and fallback chain absorb.",
+      "numbers": [
+        [
+          "274",
+          "reviewed concept cards across 4 tracks"
+        ],
+        [
+          "5",
+          "LLM providers in the fallback chain"
+        ],
+        [
+          "₹0",
+          "running cost on free tiers"
+        ],
+        [
+          "180 days",
+          "retention for anonymous unanswered questions"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Retrieval in the browser",
+          "choice": "The app matches each question to library entries (keyword search, plus embeddings when available) and sends strong matches as reference notes. Anything beyond the library is flagged in the answer.",
+          "alternatives": "A hosted vector database, which adds cost and another service."
+        },
+        {
+          "title": "Gateway with provider fallback",
+          "choice": "A Cloudflare Worker holds all API keys, builds the grounded prompt, streams the reply and switches provider on errors or quota limits: Groq → Workers AI (Llama) → Gemini → OpenRouter → Mistral.",
+          "alternatives": "Calling one provider from the browser, which exposes keys and fails when its quota runs out."
+        },
+        {
+          "title": "Answer cache keyed by the prompt",
+          "choice": "Grounded first questions are cached in D1 under a SHA-256 of the whole prompt, so any change to rules or library notes produces a new key. Personal-looking questions are never cached, and rows unused for 30 days are deleted.",
+          "alternatives": "No cache, which spends free quota on repeated questions."
+        },
+        {
+          "title": "Library that grows from gaps",
+          "choice": "Unanswered questions are stored anonymously with PII masked, clustered nightly by embedding similarity (cosine 0.8), drafted into new cards by the LLM, checked by the app's own grader, and published only after human review.",
+          "alternatives": "Writing every card by hand, or publishing AI drafts unreviewed."
+        },
+        {
+          "title": "Privacy by design",
+          "choice": "Without an account, no IP or user id is stored; a per-day pseudonym counts distinct askers without tracking anyone across days. It is designed around India's DPDP principles of notice, purpose limitation and retention.",
+          "alternatives": "Standard analytics and logging, which collect more than the feature needs."
+        }
+      ],
+      "tradeoffs": [
+        "Free-tier limits change without notice, so the fallback order and model list need upkeep.",
+        "Library-grounded answers are shorter and narrower than open chat, by design.",
+        "Human review keeps quality high but caps how fast the library grows."
+      ],
+      "atScale": [
+        "Move retrieval to a managed vector index once the library outgrows what the browser can hold.",
+        "Add offline evaluation of answer quality per provider and model to tune the fallback order with data.",
+        "Use paid tiers with budgets and rate limits per learner once usage justifies them."
+      ]
     },
     "seedbed": {
       "problem": "Provide realistic, repeatable data engineering exercises rather than pristine toy datasets.",
@@ -1107,9 +1245,64 @@ const projects = {
       "tradeoff": "Browser-side Python reduces server execution risk but requires additional client downloads."
     },
     "nelabele": {
-      "problem": "Present Bengaluru property price indications with supporting government guidance values.",
-      "decision": "Use Flutter, read-only Neon Data API views, PostGIS and scheduled Python ingestion.",
-      "tradeoff": "Indicative ranges and confidence signals are more defensible than claiming exact property valuations."
+      "problem": "Property prices around Bengaluru are opaque. The only official numbers are government guidance values, published as scanned gazette PDFs, and they rarely match what buyers actually pay.",
+      "decision": "Model every rate as an observation in a single Postgres + PostGIS store, and derive ranges, guidance and confidence in materialised views served through a read-only API.",
+      "tradeoff": "Indicative ranges with a confidence level are more honest than point valuations, but need enough market observations per area to be useful.",
+      "numbers": [
+        [
+          "27.5k",
+          "guidance value rows from 2023 gazettes, 6 districts"
+        ],
+        [
+          "8.1k",
+          "village boundaries"
+        ],
+        [
+          "14.8k",
+          "map points"
+        ],
+        [
+          "219",
+          "market prices from published reports, with sources"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "One observation table, not one table per source",
+          "choice": "Guidance values, listings and manual entries all land in rate_observation with a source, batch id and the raw rate and unit. ₹/sq ft is a generated column, so unit conversion (acre, guntha, sq m, sq yd) happens once, in the database.",
+          "alternatives": "Separate guidance and market tables joined at query time; converting units in the app."
+        },
+        {
+          "title": "Derived ranges in materialised views",
+          "choice": "rate_summary computes the 25th–75th percentile of the last 12 months of market prices, the latest guidance value and a confidence level (high at 10+ observations, medium at 3+). It is refreshed after each load and each new entry.",
+          "alternatives": "Computing percentiles per request; storing precomputed numbers in the app."
+        },
+        {
+          "title": "Hierarchical geo model",
+          "choice": "Districts, taluks, hoblis and villages (rural) and zones, wards and localities (urban) form one tree in geo_area, with aliases for spelling variants and trigram indexes for fuzzy search. Every rate hangs off a node.",
+          "alternatives": "Flat locality list keyed by name, which breaks on duplicate and misspelt names."
+        },
+        {
+          "title": "Re-runnable, validated loads",
+          "choice": "The loader rejects the whole file if any row is invalid, matches areas by name or alias, warns when a new name looks like a misspelling of an existing one (85% similarity), and replaces a batch on re-run.",
+          "alternatives": "Append-only loads that duplicate data on retries."
+        },
+        {
+          "title": "Database as the API",
+          "choice": "The app reads public views and calls RPC functions through Neon's PostgREST-compatible Data API with a read-only token. Base tables sit in a private schema behind row-level security; only the owner's token can log new market rates, through a function that validates every value.",
+          "alternatives": "A custom backend service, which would add hosting, cost and code to maintain."
+        }
+      ],
+      "tradeoffs": [
+        "The 2023 gazettes use legacy Kannada fonts that can't be extracted, so the parser reads rows by their English names and number patterns. Rows without an English name are skipped and logged.",
+        "Market coverage is thin outside well-reported localities, so many areas show guidance plus a low-confidence estimate rather than a market range.",
+        "Loads are run on demand from GitHub Actions rather than on a schedule, because guidance values change every few years."
+      ],
+      "atScale": [
+        "Move from on-demand scripts to an orchestrated pipeline (e.g. Airflow or Dagster) with data-quality checks between stages.",
+        "Add slowly changing history for guidance revisions so past valuations can be reproduced.",
+        "Bring in registration transaction data, which would turn indicative ranges into evidence-based ones."
+      ]
     },
     "dashadisha": {
       "problem": "Deliver consistent Vedic calculations across charts, dashas, panchang and matching.",
@@ -1117,9 +1310,64 @@ const projects = {
       "tradeoff": "Interpretation can use optional LLM narration while deterministic rules remain available."
     },
     "shorelessdev": {
-      "problem": "Find fresh remote data roles accessible to applicants in India.",
-      "decision": "Aggregate direct hiring-system feeds through Flask and keep personal job tracking in browser storage.",
-      "tradeoff": "Listings and geographic eligibility can change; regular refresh and explicit eligibility tags help users assess them."
+      "problem": "Remote data roles that are genuinely open to candidates in India are scattered across hundreds of company hiring systems, and general job boards are full of region-locked or stale postings.",
+      "decision": "Pull directly from source hiring systems on a schedule, normalise and classify every role, and publish the result as a static JSON snapshot. There is no server to run.",
+      "tradeoff": "Six-hourly batch freshness instead of real time, in exchange for zero hosting cost and no load on job boards from visitors.",
+      "numbers": [
+        [
+          "248",
+          "sources per run (company boards + feeds)"
+        ],
+        [
+          "~800",
+          "open roles in the feed"
+        ],
+        [
+          "15+",
+          "hiring-system adapters"
+        ],
+        [
+          "6 h",
+          "refresh interval; Workday daily"
+        ]
+      ],
+      "decisions": [
+        {
+          "title": "Batch pipeline, static output",
+          "choice": "A GitHub Actions cron job runs the Python pipeline every 6 hours and commits static/jobs.json. Render only serves files; the build explicitly refuses to re-fetch on the host, so job boards aren't hit twice.",
+          "alternatives": "A Flask/FastAPI service querying sources per visit, which is slower, costs money and gets rate-limited."
+        },
+        {
+          "title": "Source adapters behind one interface",
+          "choice": "Each hiring system (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday, Oracle Recruiting Cloud, Eightfold, Avature) and each feed is an adapter returning raw postings. Companies are config: a slug per board.",
+          "alternatives": "Scraping aggregator sites, which is fragile and duplicates listings."
+        },
+        {
+          "title": "Rule-based classification",
+          "choice": "Regex rules tag role family, seniority, the stack named in the description, supply-chain relevance and who can apply (India remote, India office, APAC, Worldwide, Unclear, Region-locked), with fallbacks that read the description when the location field is vague.",
+          "alternatives": "An LLM per posting, which costs money per run and is harder to test and reproduce."
+        },
+        {
+          "title": "Failure-aware freshness",
+          "choice": "A board that answers is authoritative, so its closed roles disappear. Roles from searched feeds, or from a board that failed this run, are kept for up to 36 hours, so a rate limit doesn't wipe the feed.",
+          "alternatives": "Replacing the snapshot wholesale each run, which empties the feed whenever a source fails."
+        },
+        {
+          "title": "Parallel fetch with a source report",
+          "choice": "16 worker threads fetch sources concurrently, and every run records per-source success, totals and kept counts alongside the jobs.",
+          "alternatives": "Sequential fetching with silent failures."
+        }
+      ],
+      "tradeoffs": [
+        "Regex classification is transparent and free but misses unusual phrasing; the \"Unclear\" bucket makes that visible instead of guessing.",
+        "Workday sites are slow and rate-limit aggressively, so they run in a separate daily job whose result is merged if it is under three days old.",
+        "Saves and the application pipeline live in the browser: private and free, but not synced across devices."
+      ],
+      "atScale": [
+        "Land raw postings in object storage and model them in a warehouse with history, enabling time-series questions such as how long roles stay open.",
+        "Add source-level SLAs and alerting on the per-source report rather than reading logs.",
+        "Evaluate an LLM classifier against the rules on a labelled sample before switching."
+      ]
     },
     "hodlr": {
       "problem": "Bring market data, portfolio monitoring and reporting into one lightweight companion.",
