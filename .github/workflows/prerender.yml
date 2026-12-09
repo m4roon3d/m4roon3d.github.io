@@ -1,0 +1,27 @@
+name: Refresh prerendered grid
+# Keeps the static project list in index.html in step with project-metadata.js,
+# including changes published from the project manager page.
+on:
+  push:
+    branches: [main]
+    paths: ['project-metadata.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/prerender.cjs
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Refresh prerendered project grid"
+            git push
+          fi
