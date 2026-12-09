@@ -1,0 +1,31 @@
+name: Save repo update dates
+# Saves each public repo's last push date to repo-dates.json for the
+# "Recently updated" sort, so visitors' browsers never call the GitHub API.
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch push dates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "users/m4roon3d/repos?per_page=100" \
+            --jq '.[] | select(.fork | not) | {(.name): .pushed_at}' \
+            | jq -s '{repos: (add // {})}' > repo-dates.json
+          cat repo-dates.json
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain repo-dates.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add repo-dates.json
+            git commit -m "Update repo dates"
+            git push
+          fi

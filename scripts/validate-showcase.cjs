@@ -62,6 +62,7 @@ assert.doesNotMatch(admin, /localStorage|sessionStorage/, 'Admin must not persis
 console.log('Project manager syntax and authorization checks passed.');
 
 assert.ok(registry.profile && registry.profile.name, 'Profile missing');
+for (const n of names) { const shot = registry.details[n].screenshot; if (shot && !/^https:/.test(shot)) assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname, '..', shot)), n + ': screenshot file missing: ' + shot); }
 const ranks = names.map(n => registry.details[n].rank);
 assert.ok(ranks.every(Number.isInteger) && new Set(ranks).size === ranks.length, 'Every project needs a unique integer rank');
 assert.ok(names.every(n => ['data', 'product'].includes(registry.details[n].track)), 'track must be data or product');
